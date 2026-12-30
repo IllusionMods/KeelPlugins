@@ -286,7 +286,7 @@ namespace BetterSceneLoader
 
             var folders = Directory.GetDirectories(defaultPath, "*", SearchOption.AllDirectories).OrderBy(x => x).ToList();
             folders.Insert(0, defaultPath);
-            
+
             return folders.Select(x =>
             {
                 var catname = x == defaultPath ? "/" : x.Remove(0, defaultPath.Length+1).Replace("\\", "/");
@@ -324,7 +324,7 @@ namespace BetterSceneLoader
         private void PopulateGrid(bool forceUpdate = false)
         {
             var sortBy = BetterSceneLoader.SceneSorting.Value;
-            
+
             if(forceUpdate)
             {
                 if(sceneCache.TryGetValue(currentCategoryFolder, out var temp))
@@ -348,6 +348,12 @@ namespace BetterSceneLoader
                         break;
                     case SortBy.DateDescending:
                         scenefiles = scenefiles.OrderByDescending(x => x.LastWriteTime).ToList();
+                        break;
+                    case SortBy.NameAscending:
+                        scenefiles = scenefiles.OrderBy(x => x.Name).ToList();
+                        break;
+                    case SortBy.NameDescending:
+                        scenefiles = scenefiles.OrderByDescending(x => x.Name).ToList();
                         break;
                     case SortBy.SizeAscending:
                         scenefiles = scenefiles.OrderBy(x => x.Length).ToList();
